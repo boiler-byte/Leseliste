@@ -1,0 +1,28 @@
+{
+  "schema_version": 2,
+  "version": 11,
+  "created": null,
+  "updated": "2026-12-02",
+  "tags": [
+    "comics",
+    "lesefortschritt",
+    "leseliste",
+    "coverbilder",
+    "notizen",
+    "comic-sammlung",
+    "json-backup"
+  ],
+  "offline": {
+    "mode": "full",
+    "limitations": []
+  },
+  "files": [
+    "index.html",
+    "manifest.webmanifest",
+    "sw.js",
+    "icons/icon-192.png",
+    "icons/icon-512.png",
+    "icons/icon-512-maskable.png",
+    "icons/apple-touch-icon.png"
+  ]
+}

@@ -2,9 +2,10 @@ LESELISTE – INSTALLIERBARE PWA
 ==============================
 
 Inhalt:
-  index.html                Die Leseliste-App (Version 9, als PWA)
+  index.html                Die Leseliste-App (Version 11, als PWA)
   manifest.webmanifest      Installationsinformationen
-  service-worker.js         Offline-Funktion
+  sw.js                     Offline-Funktion
+  boiler-room.json          Boiler-Room-Metadaten (Standard v2)
   icons/                    App-Icons
 
 INSTALLATION
@@ -70,3 +71,26 @@ NEU IN VERSION 9
   Bildschirmtastatur.
 - IndexedDB-Schema und JSON-Backupformat bleiben unverändert.
 - Offline-Cache für Version 9 aktualisiert.
+
+
+NEU IN VERSION 10 – BOILER ROOM STANDARD V2
+- Technische App-Version 10 führt die dokumentierte Projektversion 9 fort.
+- Das Datum der Erstveröffentlichung ist nicht belegt (created: null).
+- updated: 2026-12-02 ist das Datum dieses bereitgestellten Paketstands.
+  Bei späterer Veröffentlichung den Wert auf das tatsächliche Datum setzen.
+- Vollständig offline nutzbar, sobald alle App-Ressourcen verfügbar sind.
+- Bestehende PWA-Identität, IndexedDB und Backupformat bleiben unverändert.
+- Der Offline-Cache wurde auf Version 10 aktualisiert.
+- In Boiler Room muss die App-Basis-URL auf den veröffentlichten Ordner
+  zeigen; der iframe-Einstieg ist index.html (bzw. die Basis-URL).
+- Der Workspace muss Skripte und IndexedDB erlauben; für Import/Export,
+  Dialoge und Zwischenablage gelten die jeweiligen Browser-/iframe-Rechte.
+  Eine andere Domain oder Speicherpartition kann einen separaten lokalen
+  Datenbestand bedeuten. Bestehende Daten bei Bedarf per JSON übertragen.
+
+NEU IN VERSION 11
+- Antippen der Seitenzahl zählt nur bei offener Story hoch.
+- Bei beendeter Story bleibt die Seitenzahl unverändert.
+- Cover und Cover-Platzhalter öffnen den Bearbeiten-Dialog in allen Ansichten.
+- Manuelle Seiteneingabe im Bearbeiten-Dialog bleibt unverändert.
+- Offline-Cache für Version 11 aktualisiert.

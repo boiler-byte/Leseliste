@@ -4,6 +4,7 @@
   "short_name": "Leseliste",
   "description": "Comic-Lesefortschritt lokal verwalten, mit Coverbildern und Offline-Nutzung.",
   "lang": "de-DE",
+  "categories": ["books", "utilities"],
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
