@@ -44,9 +44,9 @@
     svg { width: 19px; height: 19px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
     .app-shell { min-height: 100vh; }
     .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
-    .brand-symbol { display: grid; place-items: center; width: 43px; height: 43px; border-radius: 12px; color: #21170e; background: linear-gradient(140deg,var(--accent),var(--accent-2)); box-shadow: 0 9px 30px #ffa76224; }
+    .brand-symbol { flex: none; display: grid; place-items: center; width: 43px; height: 43px; border-radius: 12px; color: #21170e; background: linear-gradient(140deg,var(--accent),var(--accent-2)); box-shadow: 0 9px 30px #ffa76224; }
     .brand-symbol svg { width: 23px; height: 23px; stroke-width: 2.2; }
-    .brand-title { font-size: 25px; font-weight: 820; line-height: 1; letter-spacing: -.055em; }
+    .brand-title { min-width: 0; overflow-wrap: anywhere; font-size: 25px; font-weight: 820; line-height: 1.12; letter-spacing: -.055em; }
     .control-label { display: block; font-size: 12px; color: var(--soft); font-weight: 680; margin: 0 0 9px 2px; }
     .field-control { background: #181e2a; color: var(--text); border: 1px solid #303849; border-radius: 9px; min-height: 43px; outline: 0; width: 100%; padding: 10px 12px; transition: border-color .15s,box-shadow .15s; }
     .field-control:focus { border-color: #c48b59; box-shadow: 0 0 0 3px #ffb46e17; }
@@ -60,7 +60,7 @@
     .primary-btn { border: 0; display: inline-flex; gap: 9px; align-items: center; justify-content: center; background: var(--accent); color: #1b1712; border-radius: 10px; font-weight: 760; padding: 12px 15px; min-height: 45px; transition: background .2s,transform .2s; }
     .primary-btn:hover { background: #ffc48b; transform: translateY(-1px); }
     .primary-btn svg { width: 18px; height: 18px; stroke-width: 2.3; }
-    .actions-menu { position: relative; z-index: 10; }
+    .actions-menu { flex: none; position: relative; z-index: 10; }
     .actions-menu summary { list-style: none; display: flex; align-items: center; justify-content: center; gap: 9px; border: 1px solid #424b5a; border-radius: 10px; background: #1c2330; color: var(--text); min-height: 43px; padding: 9px 13px; font-size: 13px; font-weight: 720; cursor: pointer; user-select: none; }
     .actions-menu summary::-webkit-details-marker { display: none; }
     .actions-menu summary:hover, .actions-menu[open] summary { background: #283140; border-color: #6c6b6a; }
@@ -68,7 +68,7 @@
     .actions-menu summary svg { width: 18px; height: 18px; }
     .actions-menu summary .chevron { width: 15px; height: 15px; color: #9da8b7; transition: transform .16s ease; }
     .actions-menu[open] .chevron { transform: rotate(180deg); }
-    .actions-panel { position: absolute; right: 0; top: calc(100% + 8px); width: min(275px,calc(100vw - 30px)); background: #1a212d; border: 1px solid #3b4654; border-radius: 13px; padding: 13px; box-shadow: 0 20px 46px #0008; }
+    .actions-panel { position: absolute; right: 0; top: calc(100% + 8px); width: min(275px,calc(100vw - 30px)); max-height: calc(100dvh - 100px); overflow-y: auto; background: #1a212d; border: 1px solid #3b4654; border-radius: 13px; padding: 13px; box-shadow: 0 20px 46px #0008; }
     .actions-panel .menu-label { display: block; color: #9ca8b7; font-size: 10px; font-weight: 770; letter-spacing: .12em; text-transform: uppercase; margin: 0 0 9px; }
     .menu-section + .menu-section { border-top: 1px solid #35404d; margin-top: 14px; padding-top: 14px; }
     .menu-create { width: 100%; }
@@ -140,7 +140,7 @@
     .icon-button:hover { background: #303947; color: white; }
     .form-layout { padding: 24px 29px 22px; display: grid; grid-template-columns: 229px minmax(0,1fr); gap: 27px; }
     .form-label { color: #c7ced9; font-size: 12px; font-weight: 700; display: block; margin-bottom: 8px; }
-    .form-label .optional { font-weight: 480; color: #8290a1; }
+    .form-label.required { color: var(--accent); }
     .cover-drop { border: 1.5px dashed #495262; border-radius: 11px; background: #1b2230; min-height: 281px; display: grid; place-items: center; text-align: center; padding: 15px; cursor: pointer; position: relative; overflow: hidden; }
     .cover-drop:hover, .cover-drop.drop-active { border-color: var(--accent); background: #272838; }
     .cover-drop.has-image { padding: 0; border-style: solid; }
@@ -171,13 +171,23 @@
     .step-button:disabled { color: #798493; background: #19202c; opacity: .48; }
     .step-button svg { width: 16px; height: 16px; stroke-width: 2.3; }
     .note-input { resize: vertical; min-height: 74px; line-height: 1.5; }
-    .field-help { color: #8995a5; font-size: 11px; margin-top: 6px; }
+    .notes-section:not(.editing) { cursor: pointer; }
+    .notes-section:not(.editing):hover { border-color: #8b7a6c; }
+    .note-preview { display: block; min-width: 0; width: 100%; padding: 0; border: 0; background: transparent; color: var(--text); font-size: 14px; line-height: 1.5; text-align: left; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .note-preview.is-empty { color: #929faf; }
     .form-divider { height: 1px; background: #303a49; margin: 1px 0; }
-    .story-label { color: #c7ced9; font-size: 12px; font-weight: 700; margin-bottom: 8px; }
-    .story-choice { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .story-choice button { border-radius: 8px; border: 1px solid #3d4655; background: #202735; padding: 11px 9px; color: #a5b0bf; font-size: 12px; font-weight: 720; }
-    .story-choice button.selected { border-color: #ae865d; color: #ffca99; background: #362b25; }
-    .story-choice button.selected.finished { border-color: #508a70; background: #223b34; color: #a9e4c6; }
+    /* Ein kompakter, tastaturbedienbarer Story-Switch. */
+    .story-switch { display: inline-flex; align-items: center; justify-content: center; gap: 9px; max-width: 100%; min-height: 44px; padding: 5px 9px; border: 1px solid #3d4655; border-radius: 9px; background: #202735; color: #a5b0bf; font-size: 12px; font-weight: 720; touch-action: manipulation; }
+    .story-switch:hover { border-color: #8b7a6c; }
+    .story-switch .switch-label { white-space: nowrap; }
+    .story-switch[aria-checked="false"] .switch-open { color: #ffca99; }
+    .story-switch[aria-checked="true"] .switch-finished { color: #a9e4c6; }
+    .switch-track { position: relative; flex: 0 0 38px; height: 22px; border: 1px solid #ae865d; border-radius: 999px; background: #3a3027; transition: background .15s, border-color .15s; }
+    .switch-track::after { content: ''; position: absolute; width: 14px; height: 14px; top: 3px; left: 3px; border-radius: 50%; background: #ffb46e; transition: transform .15s, background .15s; }
+    .story-switch[aria-checked="true"] .switch-track { background: #223b34; border-color: #508a70; }
+    .story-switch[aria-checked="true"] .switch-track::after { transform: translateX(16px); background: #a9e4c6; }
+    .story-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+    .story-controls .page-preview { margin: 0; }
     .page-preview { color: #929faf; font-size: 11px; margin-top: 8px; }
     .page-preview strong { color: #e7edf3; }
     .dialog-footer { display: flex; gap: 12px; justify-content: flex-end; align-items: center; padding: 17px 29px 21px; border-top: 1px solid #303a49; }
@@ -251,6 +261,74 @@
       .cards-grid.micro-view { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; } }
+
+    /* v14: gegliederter Editor mit dauerhaft sichtbaren Aktionen. */
+    #editorDialog { overflow: hidden; max-height: min(94vh, 1000px); max-height: min(94dvh, 1000px); }
+    #entryForm { display: flex; flex-direction: column; max-height: min(calc(94vh - 2px), 998px); max-height: min(calc(94dvh - 2px), 998px); }
+    #entryForm .dialog-header, #entryForm .dialog-footer { flex: 0 0 auto; background: #141a25; }
+    #entryForm .form-layout { min-height: 0; overflow-y: auto; overscroll-behavior: contain; align-items: start; }
+    #entryForm .dialog-footer { box-shadow: 0 -6px 18px #090c1229; }
+    .form-fields { gap: 12px; }
+    .editor-section { min-width: 0; display: grid; gap: 13px; padding: 16px; border: 1px solid #303a49; border-radius: 12px; background: #171e2a; }
+    .editor-section-title { margin: 0 0 1px; color: var(--accent); font-size: 11px; font-weight: 750; letter-spacing: .10em; text-transform: uppercase; }
+    .editor-section .form-label { margin-bottom: 6px; }
+    .editor-section .form-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .editor-section .form-row > div { min-width: 0; }
+    .reading-fields > div { display: flex; flex-direction: column; }
+    .reading-fields .number-stepper { margin-top: auto; }
+    .reading-fields .form-label { overflow-wrap: anywhere; }
+    .reading-fields .page-field-heading { padding-right: 36px; }
+    .reading-fields .number-stepper .field-control { font-size: 13px; }
+
+    .page-field-heading { position: relative; display: flex; align-items: center; justify-content: space-between; }
+    .editor-page-feedback { position: absolute; right: 0; top: -3px; opacity: 0; color: var(--accent); font-size: 13px; font-weight: 800; pointer-events: none; }
+    .editor-issue-progress { display: grid; gap: 6px; }
+    .progress-preview-heading { display: flex; justify-content: space-between; align-items: center; gap: 8px; color: #a7b1c0; font-size: 11px; }
+    .progress-preview-heading strong { color: var(--accent); font-variant-numeric: tabular-nums; }
+    .editor-issue-progress progress { display: block; width: 100%; height: 6px; border: 0; border-radius: 999px; overflow: hidden; appearance: none; -webkit-appearance: none; background: #394354; accent-color: var(--accent); }
+    .editor-issue-progress progress::-webkit-progress-bar { background: #394354; border-radius: 999px; }
+    .editor-issue-progress progress::-webkit-progress-value { background: var(--accent); border-radius: 999px; }
+    .editor-issue-progress progress::-moz-progress-bar { background: var(--accent); border-radius: 999px; }
+    @media (max-width: 650px) {
+      #entryForm .form-layout { display: flex; flex-direction: column; padding: 14px; gap: 14px; align-items: stretch; }
+      #entryForm .form-cover { width: 100%; max-width: none; }
+      #entryForm .cover-drop { min-height: 120px; }
+      #entryForm .cover-drop img { height: 150px; }
+      .editor-section { padding: 12px; gap: 12px; }
+      #entryForm .dialog-footer { padding: 12px 14px; gap: 8px; }
+    }
+    @media (max-width: 370px) {
+      .editor-section .number-stepper { grid-template-columns: 30px minmax(0,1fr) 30px; }
+      .editor-section .form-row { gap: 8px; }
+      .reading-fields .number-stepper { grid-template-columns: 25px minmax(0,1fr) 25px; }
+      .reading-fields .number-stepper .field-control { padding-inline: 1px; font-size: 12px; }
+      .reading-fields .page-field-heading { padding-right: 0; }
+      .reading-fields .editor-page-feedback { top: auto; bottom: -3px; z-index: 1; background: #171e2a; border-radius: 3px; }
+
+      #entryForm .delete-btn:not([hidden]) { flex-basis: 100%; text-align: left; }
+    }
+    /* Rueckmeldung erscheint lokal an der geaenderten Seite, ohne Layoutsprung. */
+    .page-box { position: relative; }
+    .page-feedback { position: absolute; z-index: 5; top: -8px; right: 6px; padding: 2px 7px; border-radius: 6px; background: var(--accent); color: #24170d; font-size: 12px; font-weight: 850; line-height: 1.25; box-shadow: 0 2px 8px #0007; pointer-events: none; opacity: 0; }
+    .page-box.page-advanced { animation: page-confirm 900ms ease-out; }
+    .page-box.page-advanced .page-number { animation: number-confirm 900ms ease-out; }
+    .page-box.page-advanced .page-feedback, .editor-page-feedback.page-advanced { animation: plus-confirm 900ms ease-out; }
+    .number-stepper.page-advanced { animation: page-confirm 900ms ease-out; }
+    .number-stepper.page-advanced #comicPage { animation: number-confirm 900ms ease-out; }
+    /* Beim Neurendern die laufende Animation zeitlich fortsetzen. */
+    .page-box.page-advanced, .page-box.page-advanced .page-number,
+    .page-box.page-advanced .page-feedback, .number-stepper.page-advanced,
+    .number-stepper.page-advanced #comicPage, .editor-page-feedback.page-advanced {
+      animation-delay: var(--page-feedback-delay, 0ms);
+    }
+    @keyframes page-confirm { 0%, 45% { background-color: #4a3525; border-color: var(--accent); } 100% { } }
+    @keyframes number-confirm { 0%, 45% { color: var(--accent); } 15% { transform: scale(1.05); } 100% { transform: none; } }
+    @keyframes plus-confirm { 0%, 65% { opacity: 1; } 100% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) {
+      .page-box.page-advanced, .number-stepper.page-advanced { animation: none; background-color: #4a3525; border-color: var(--accent); }
+      .page-box.page-advanced .page-number, .number-stepper.page-advanced #comicPage { animation: none; color: var(--accent); }
+      .page-box.page-advanced .page-feedback, .editor-page-feedback.page-advanced { animation: none; opacity: 1; }
+    }
   </style>
 </head>
 <body>
@@ -282,13 +360,14 @@
       <header class="topbar">
         <div class="brand">
           <div class="brand-symbol"><svg><use href="#i-book"/></svg></div>
-          <div class="brand-title">Leseliste</div>
+          <div class="brand-title" id="brandTitle">Leseliste</div>
         </div>
         <details class="actions-menu" id="actionsMenu">
           <summary aria-label="Aktionen öffnen"><svg><use href="#i-menu"/></svg>Menü<svg class="chevron"><use href="#i-chevron"/></svg></summary>
           <div class="actions-panel">
             <div class="menu-section"><span class="menu-label">Erstellen</span><button type="button" id="menuCreate" class="primary-btn menu-create"><svg><use href="#i-plus"/></svg>Comic hinzufügen</button></div>
             <div class="menu-section"><label class="menu-label" for="viewSelect">Ansicht</label><select class="field-control" id="viewSelect"><option value="standard">Standard</option><option value="mini">Mini-Ansicht</option><option value="micro">Micro-Ansicht</option></select></div>
+            <div class="menu-section"><label class="menu-label" for="universeSelect">Universum</label><select class="field-control" id="universeSelect"><option value="">Alle</option></select></div>
             <div class="menu-section"><label class="menu-label" for="sortSelect">Sortierung</label><select class="field-control" id="sortSelect"><option value="manual">Manuell</option><option value="recent">Letzte Änderung</option><option value="title">Titel A–Z</option></select></div>
             <div class="menu-section"><span class="menu-label">Import / Export</span><div class="menu-action-row"><button class="menu-action" id="importBtn" type="button"><svg><use href="#i-upload"/></svg>Import</button><button class="menu-action" id="exportBtn" type="button"><svg><use href="#i-download"/></svg>Export</button></div></div>
           </div>
@@ -305,16 +384,29 @@
     <form id="entryForm" novalidate>
       <div class="dialog-header"><div><p class="eyebrow">Dein Lesefortschritt</p><h2 id="dialogTitle">Comic hinzufügen</h2></div><button type="button" class="icon-button" id="closeDialog" aria-label="Schließen"><svg><use href="#i-x"/></svg></button></div>
       <div class="form-layout">
-        <div class="form-cover"><label class="form-label" id="coverLabel">Cover <span class="optional">(optional)</span></label><div class="cover-drop" id="coverDrop" role="button" tabindex="0" aria-labelledby="coverLabel" aria-describedby="coverNote"><div class="upload-empty" id="coverEmpty"><svg><use href="#i-image"/></svg><strong>Cover hinzufügen</strong><small>Bild hier ablegen, klicken<br>oder mit Strg+V einfügen</small></div><img id="coverPreview" alt="Cover-Vorschau" hidden></div><div class="cover-actions"><button type="button" class="secondary-btn" id="chooseCover"><svg><use href="#i-image"/></svg>Datei</button><button type="button" class="secondary-btn" id="pasteCover"><svg><use href="#i-clipboard"/></svg>Einfügen</button></div><button id="removeCover" class="remove-cover" type="button" hidden>Cover entfernen</button><p class="cover-note" id="coverNote">Automatisch als WebP gespeichert, auf maximal 512 px Breite verkleinert.</p><input id="coverFile" type="file" accept="image/*" hidden></div>
+        <div class="form-cover"><label class="form-label" id="coverLabel">Cover</label><div class="cover-drop" id="coverDrop" role="button" tabindex="0" aria-labelledby="coverLabel" aria-describedby="coverNote"><div class="upload-empty" id="coverEmpty"><svg><use href="#i-image"/></svg><strong>Cover hinzufügen</strong><small>Bild hier ablegen, klicken<br>oder mit Strg+V einfügen</small></div><img id="coverPreview" alt="Cover-Vorschau" hidden></div><div class="cover-actions"><button type="button" class="secondary-btn" id="chooseCover"><svg><use href="#i-image"/></svg>Datei</button><button type="button" class="secondary-btn" id="pasteCover"><svg><use href="#i-clipboard"/></svg>Einfügen</button></div><button id="removeCover" class="remove-cover" type="button" hidden>Cover entfernen</button><p class="cover-note" id="coverNote">Automatisch als WebP gespeichert, auf maximal 512 px Breite verkleinert.</p><input id="coverFile" type="file" accept="image/*" hidden></div>
         <div class="form-fields">
-          <div><label class="form-label" for="comicTitle">Comic / Reihe *</label><input id="comicTitle" class="field-control" type="text" maxlength="120" required placeholder="z. B. Fantastic Four" autocomplete="off"></div>
-          <div class="form-row"><div><label class="form-label" for="comicVolume">Volume <span class="optional">(optional)</span></label><div class="number-stepper"><button type="button" class="step-button" data-field="comicVolume" data-step="-1" aria-label="Volume um 1 verringern" title="Volume −1"><svg aria-hidden="true"><use href="#i-minus"/></svg></button><input id="comicVolume" class="field-control" type="text" maxlength="40" placeholder="z. B. 9"><button type="button" class="step-button" data-field="comicVolume" data-step="1" aria-label="Volume um 1 erhöhen" title="Volume +1"><svg aria-hidden="true"><use href="#i-plus"/></svg></button></div></div><div><label class="form-label" for="comicPart">Part <span class="optional">(optional)</span></label><div class="number-stepper"><button type="button" class="step-button" data-field="comicPart" data-step="-1" aria-label="Part um 1 verringern" title="Part −1"><svg aria-hidden="true"><use href="#i-minus"/></svg></button><input id="comicPart" class="field-control" type="text" maxlength="40" placeholder="z. B. 2"><button type="button" class="step-button" data-field="comicPart" data-step="1" aria-label="Part um 1 erhöhen" title="Part +1"><svg aria-hidden="true"><use href="#i-plus"/></svg></button></div></div></div>
-          <div class="form-row"><div><label class="form-label" for="comicIssue">Ausgabe <span class="optional">(optional)</span></label><div class="number-stepper"><button type="button" class="step-button" data-field="comicIssue" data-step="-1" aria-label="Ausgabe um 1 verringern" title="Ausgabe −1"><svg aria-hidden="true"><use href="#i-minus"/></svg></button><input id="comicIssue" class="field-control" type="text" maxlength="50" placeholder="z. B. 89"><button type="button" class="step-button" data-field="comicIssue" data-step="1" aria-label="Ausgabe um 1 erhöhen" title="Ausgabe +1"><svg aria-hidden="true"><use href="#i-plus"/></svg></button></div></div><div><label class="form-label" for="comicYear">Jahr <span class="optional">(optional)</span></label><div class="number-stepper"><button type="button" class="step-button" data-field="comicYear" data-step="-1" aria-label="Jahr um 1 verringern" title="Jahr −1"><svg aria-hidden="true"><use href="#i-minus"/></svg></button><input id="comicYear" class="field-control" type="number" min="1800" max="2200" step="1" inputmode="numeric" placeholder="z. B. 1970"><button type="button" class="step-button" data-field="comicYear" data-step="1" aria-label="Jahr um 1 erhöhen" title="Jahr +1"><svg aria-hidden="true"><use href="#i-plus"/></svg></button></div></div></div>
-          <div><label class="form-label" for="comicAvailableIssues">Verfügbare Ausgaben <span class="optional">(optional)</span></label><div class="number-stepper"><button type="button" class="step-button" data-field="comicAvailableIssues" data-step="-1" aria-label="Verfügbare Ausgaben um 1 verringern" title="Verfügbare Ausgaben −1"><svg aria-hidden="true"><use href="#i-minus"/></svg></button><input id="comicAvailableIssues" class="field-control" type="text" inputmode="numeric" maxlength="7" placeholder="z. B. 120" autocomplete="off" aria-describedby="availableIssuesHelp"><button type="button" class="step-button" data-field="comicAvailableIssues" data-step="1" aria-label="Verfügbare Ausgaben um 1 erhöhen" title="Verfügbare Ausgaben +1"><svg aria-hidden="true"><use href="#i-plus"/></svg></button></div><div class="field-help" id="availableIssuesHelp">Gesamtzahl der verfügbaren Ausgaben für den Fortschrittsbalken.</div></div>
-          <div class="form-divider"></div>
-          <div><label class="form-label" for="comicPage">Aktuelle Seite *</label><div class="number-stepper"><button type="button" class="step-button" data-field="comicPage" data-step="-1" aria-label="Aktuelle Seite um 1 verringern" title="Aktuelle Seite −1"><svg aria-hidden="true"><use href="#i-minus"/></svg></button><input id="comicPage" class="field-control" inputmode="numeric" type="text" required placeholder="z. B. 54 oder 54..." autocomplete="off"><button type="button" class="step-button" data-field="comicPage" data-step="1" aria-label="Aktuelle Seite um 1 erhöhen" title="Aktuelle Seite +1"><svg aria-hidden="true"><use href="#i-plus"/></svg></button></div><div class="field-help">„54...“ kennzeichnet eine noch laufende Story.</div></div>
-          <div><div class="story-label">Story-Status</div><div class="story-choice" role="group" aria-label="Story-Status"><button id="statusOpen" type="button" aria-pressed="false">54... · Story offen</button><button id="statusFinished" type="button" aria-pressed="true">54 · Beendet</button></div><div class="page-preview">Anzeige in der Liste: <strong id="pagePreview">Seite 54</strong></div></div>
-          <div><label class="form-label" for="comicNote">Notiz <span class="optional">(optional)</span></label><textarea id="comicNote" class="field-control note-input" rows="2" maxlength="220" placeholder="z. B. Fortsetzung von Avengers #92"></textarea></div>
+          <section class="editor-section" aria-labelledby="comicDetailsHeading">
+            <h3 class="editor-section-title" id="comicDetailsHeading">Comic-Details</h3>
+            <div><label class="form-label required" for="comicTitle">Comic / Reihe *</label><input id="comicTitle" class="field-control" type="text" maxlength="120" required placeholder="z. B. Fantastic Four" autocomplete="off"></div>
+            <div><label class="form-label" for="comicUniverse">Universum</label><input id="comicUniverse" class="field-control" type="text" maxlength="120" list="universeSuggestions" placeholder="z. B. Marvel Masterworks" autocomplete="off"><datalist id="universeSuggestions"></datalist></div>
+            <div class="form-row"><div><label class="form-label" for="comicVolume">Volume</label><div class="number-stepper"><button type="button" class="step-button" data-field="comicVolume" data-step="-1" aria-label="Volume um 1 verringern" title="Volume −1"><svg aria-hidden="true"><use href="#i-minus"/></svg></button><input id="comicVolume" class="field-control" type="text" maxlength="40" placeholder="z. B. 9"><button type="button" class="step-button" data-field="comicVolume" data-step="1" aria-label="Volume um 1 erhöhen" title="Volume +1"><svg aria-hidden="true"><use href="#i-plus"/></svg></button></div></div><div><label class="form-label" for="comicPart">Part</label><div class="number-stepper"><button type="button" class="step-button" data-field="comicPart" data-step="-1" aria-label="Part um 1 verringern" title="Part −1"><svg aria-hidden="true"><use href="#i-minus"/></svg></button><input id="comicPart" class="field-control" type="text" maxlength="40" placeholder="z. B. 2"><button type="button" class="step-button" data-field="comicPart" data-step="1" aria-label="Part um 1 erhöhen" title="Part +1"><svg aria-hidden="true"><use href="#i-plus"/></svg></button></div></div></div>
+            <div class="form-row"><div><label class="form-label" for="comicIssue">Ausgabe</label><div class="number-stepper"><button type="button" class="step-button" data-field="comicIssue" data-step="-1" aria-label="Ausgabe um 1 verringern" title="Ausgabe −1"><svg aria-hidden="true"><use href="#i-minus"/></svg></button><input id="comicIssue" class="field-control" type="text" maxlength="50" placeholder="z. B. 89"><button type="button" class="step-button" data-field="comicIssue" data-step="1" aria-label="Ausgabe um 1 erhöhen" title="Ausgabe +1"><svg aria-hidden="true"><use href="#i-plus"/></svg></button></div></div><div><label class="form-label" for="comicYear">Jahr</label><div class="number-stepper"><button type="button" class="step-button" data-field="comicYear" data-step="-1" aria-label="Jahr um 1 verringern" title="Jahr −1"><svg aria-hidden="true"><use href="#i-minus"/></svg></button><input id="comicYear" class="field-control" type="number" min="1800" max="2200" step="1" inputmode="numeric" placeholder="z. B. 1970"><button type="button" class="step-button" data-field="comicYear" data-step="1" aria-label="Jahr um 1 erhöhen" title="Jahr +1"><svg aria-hidden="true"><use href="#i-plus"/></svg></button></div></div></div>
+          </section>
+          <section class="editor-section" aria-labelledby="readingHeading">
+            <h3 class="editor-section-title" id="readingHeading">Lesefortschritt</h3>
+            <div class="form-row reading-fields">
+              <div><div class="page-field-heading"><label class="form-label required" for="comicPage">Aktuelle Seite *</label><span id="editorPageFeedback" class="editor-page-feedback" aria-hidden="true">+1</span></div><div class="number-stepper"><button type="button" class="step-button" data-field="comicPage" data-step="-1" aria-label="Aktuelle Seite um 1 verringern" title="Aktuelle Seite −1"><svg aria-hidden="true"><use href="#i-minus"/></svg></button><input id="comicPage" class="field-control" inputmode="numeric" type="text" required placeholder="54" autocomplete="off"><button type="button" class="step-button" data-field="comicPage" data-step="1" aria-label="Aktuelle Seite um 1 erhöhen" title="Aktuelle Seite +1"><svg aria-hidden="true"><use href="#i-plus"/></svg></button></div></div>
+              <div><label class="form-label" for="comicAvailableIssues">Verfügbare Ausgaben</label><div class="number-stepper"><button type="button" class="step-button" data-field="comicAvailableIssues" data-step="-1" aria-label="Verfügbare Ausgaben um 1 verringern" title="Verfügbare Ausgaben −1"><svg aria-hidden="true"><use href="#i-minus"/></svg></button><input id="comicAvailableIssues" class="field-control" type="text" inputmode="numeric" maxlength="7" placeholder="120" autocomplete="off"><button type="button" class="step-button" data-field="comicAvailableIssues" data-step="1" aria-label="Verfügbare Ausgaben um 1 erhöhen" title="Verfügbare Ausgaben +1"><svg aria-hidden="true"><use href="#i-plus"/></svg></button></div></div>
+            </div>
+            <div class="story-controls"><button id="storySwitch" class="story-switch" type="button" role="switch" aria-label="Story beendet" aria-checked="true"><span class="switch-label switch-open" aria-hidden="true">Story offen</span><span class="switch-track" aria-hidden="true"></span><span class="switch-label switch-finished" aria-hidden="true">Beendet</span></button><div class="page-preview">Anzeige in der Liste: <strong id="pagePreview">–</strong></div></div>
+            <div class="editor-issue-progress" id="editorIssueProgress" hidden><div class="progress-preview-heading"><span>Fortschritt der Reihe</span><strong id="editorIssueProgressLabel"></strong></div><progress id="editorIssueProgressBar" aria-label="Fortschritt der Comic-Reihe"></progress></div>
+          </section>
+          <section class="editor-section notes-section" id="notesSection" aria-labelledby="notesHeading">
+            <h3 class="editor-section-title" id="notesHeading">Notizen</h3>
+            <button type="button" class="note-preview is-empty" id="notePreview" aria-label="Notizen bearbeiten" aria-controls="comicNote" aria-expanded="false">Notiz hinzufügen …</button>
+            <textarea id="comicNote" aria-labelledby="notesHeading" class="field-control note-input" rows="2" maxlength="220" placeholder="z. B. Fortsetzung von Avengers #92" hidden></textarea>
+          </section>
         </div>
       </div>
       <div class="dialog-footer"><button type="button" id="deleteEntry" class="delete-btn" hidden>Comic löschen</button><button type="button" class="cancel-btn" id="cancelDialog">Abbrechen</button><button class="primary-btn" id="saveEntry" type="submit"><svg><use href="#i-check"/></svg>Speichern</button></div>
@@ -332,14 +424,21 @@
     const ENTRIES_STORE = 'entries';
     const PREFS_STORE = 'preferences';
     const MAX_COVER_WIDTH = 512;
+    const UNIVERSE_FILTER_KEY = 'leseliste.universeFilter';
     const $ = (id) => document.getElementById(id);
     const refs = {
-      cards: $('cards'), sort: $('sortSelect'), view: $('viewSelect'), dialog: $('editorDialog'), form: $('entryForm'),
-      title: $('comicTitle'), volume: $('comicVolume'), part: $('comicPart'), issue: $('comicIssue'), year: $('comicYear'), availableIssues: $('comicAvailableIssues'),
+      cards: $('cards'), sort: $('sortSelect'), view: $('viewSelect'), universeFilter: $('universeSelect'), dialog: $('editorDialog'), form: $('entryForm'),
+      title: $('comicTitle'), universe: $('comicUniverse'), universeSuggestions: $('universeSuggestions'), volume: $('comicVolume'), part: $('comicPart'), issue: $('comicIssue'), year: $('comicYear'), availableIssues: $('comicAvailableIssues'),
       page: $('comicPage'), note: $('comicNote'), coverFile: $('coverFile'), coverDrop: $('coverDrop'), coverPreview: $('coverPreview'),
       coverEmpty: $('coverEmpty'), removeCover: $('removeCover'), save: $('saveEntry'), toast: $('toast')
     };
-    const state = { db: null, entries: [], sort: 'manual', view: 'standard', editingId: null, cover: null, ongoing: false, pageInputHadDots: false, imageToken: 0, toastTimer: null, busy: false };
+    const state = { db: null, entries: [], sort: 'manual', view: 'standard', universe: '', editingId: null, cover: null, ongoing: false, pageInputHadDots: false, imageToken: 0, toastTimer: null, busy: false };
+    const PAGE_FEEDBACK_DURATION = 900;
+    const pageFeedbackTimers = new WeakMap();
+    // Karten werden bei render() neu erzeugt; Serien daher pro Comic-ID halten.
+    const pageFeedbackBursts = new Map();
+    const editorFeedbackKey = Symbol('editorPageFeedback');
+    let cardWriteQueue = Promise.resolve();
     const icon = (name) => `<svg aria-hidden="true"><use href="#i-${name}"/></svg>`;
 
     function uid() {
@@ -410,6 +509,39 @@
       await writeStore(PREFS_STORE, store => store.put({ key, value }));
     }
     function cleanText(value, max = 120) { return String(value ?? '').trim().slice(0, max); }
+    function cleanUniverse(value) { return typeof value === 'string' ? cleanText(value, 120) : ''; }
+    function universeKey(value) { return cleanUniverse(value).toLocaleLowerCase('de'); }
+    function availableUniverses() {
+      const names = new Map();
+      for (const item of state.entries) {
+        const name = cleanUniverse(item.universe);
+        const key = universeKey(name);
+        if (key && !names.has(key)) names.set(key, name);
+      }
+      return [...names].sort((a,b) => a[1].localeCompare(b[1], 'de', { sensitivity: 'base', numeric: true }));
+    }
+    function persistUniverseFilter() {
+      try { localStorage.setItem(UNIVERSE_FILTER_KEY, state.universe); }
+      catch (error) { console.warn('Universum-Filter konnte nicht gespeichert werden:', error); }
+    }
+    function refreshUniverseOptions() {
+      const universes = availableUniverses();
+      if (state.universe && !universes.some(([key]) => key === state.universe)) {
+        state.universe = '';
+        persistUniverseFilter();
+      }
+      refs.universeFilter.replaceChildren(new Option('Alle', ''), ...universes.map(([key,name]) => new Option(name, key)));
+      refs.universeFilter.value = state.universe;
+      const heading = universes.find(([key]) => key === state.universe)?.[1] || 'Leseliste';
+      $('brandTitle').textContent = heading;
+      document.title = heading;
+      refs.universeSuggestions.replaceChildren(...universes.map(([,name]) => new Option(name, name)));
+    }
+    function canonicalUniverse(value) {
+      const name = cleanUniverse(value);
+      return availableUniverses().find(([key]) => key === universeKey(name))?.[1] ?? name;
+    }
+    function matchesUniverse(item) { return !state.universe || universeKey(item.universe) === state.universe; }
     // Nur eindeutige ganze Ausgabennummern für die Berechnung verwenden.
     function parseIssueNumber(value, min = 0) {
       if (typeof value !== 'string' && typeof value !== 'number') return null;
@@ -425,7 +557,7 @@
     }
     function orderByManual(a, b) { return (a.order ?? 0) - (b.order ?? 0) || a.createdAt - b.createdAt; }
     function sortedEntries() {
-      const list = [...state.entries];
+      const list = state.entries.filter(matchesUniverse);
       if (state.sort === 'title') return list.sort((a,b) => a.title.localeCompare(b.title, 'de', { sensitivity: 'base', numeric: true }) || orderByManual(a,b));
       if (state.sort === 'recent') return list.sort((a,b) => b.updatedAt - a.updatedAt || orderByManual(a,b));
       return list.sort(orderByManual);
@@ -445,7 +577,7 @@
           <span class="drag-handle" role="button" tabindex="0" aria-label="Comic halten und ziehen, um es zu sortieren" title="Halten und ziehen">${icon('grip')}</span>
         </div>
         <div class="card-body"><div class="card-meta"></div><p class="card-note" hidden></p>
-          <div class="page-box"><button class="page-increment" type="button" data-action="increment" title="Seitenzahl um 1 erhöhen"><small>Aktuelle Seite</small><span class="page-number"></span></button><button class="status-toggle" type="button" data-action="toggle" title="Story-Status ändern"></button></div>
+          <div class="page-box"><button class="page-increment" type="button" data-action="increment" title="Seitenzahl um 1 erhöhen"><small>Aktuelle Seite</small><span class="page-number"></span></button><button class="status-toggle" type="button" data-action="toggle" title="Story-Status ändern"></button><span class="page-feedback" aria-hidden="true">+1</span></div>
           <div class="issue-progress" hidden><progress aria-label="Fortschritt der Comic-Reihe"></progress></div>
         </div>`;
       const progress = issueProgress(item);
@@ -502,9 +634,12 @@
       status.classList.toggle('finished', !item.ongoing);
       status.setAttribute('aria-label', item.ongoing ? 'Story offen, als beendet markieren' : 'Story beendet, als offen markieren');
       card.querySelector('.drag-handle').hidden = !manual;
+      const feedback = activePageFeedback(item.id);
+      if (feedback) flashPageFeedback(card.querySelector('.page-box'), feedback);
       return card;
     }
     function render() {
+      refreshUniverseOptions();
       const visible = sortedEntries();
       const manual = isManualEnabled();
       refs.cards.classList.toggle('mini-view', state.view === 'mini');
@@ -517,15 +652,12 @@
     }
     function closeEditor() {
       state.imageToken++;
+      resetEditorPageFeedback();
       refs.dialog.close();
     }
     function setStatus(ongoing) {
       state.ongoing = !!ongoing;
-      $('statusOpen').classList.toggle('selected', state.ongoing);
-      $('statusFinished').classList.toggle('selected', !state.ongoing);
-      $('statusFinished').classList.toggle('finished', !state.ongoing);
-      $('statusOpen').setAttribute('aria-pressed', String(state.ongoing));
-      $('statusFinished').setAttribute('aria-pressed', String(!state.ongoing));
+      $('storySwitch').setAttribute('aria-checked', String(!state.ongoing));
       updatePagePreview();
     }
     function parsePage(text) {
@@ -566,6 +698,58 @@
         up.disabled = !value || (!value.empty && value.number >= limits.max);
       }
     }
+    function activePageFeedback(key) {
+      const burst = pageFeedbackBursts.get(key);
+      return burst && performance.now() < burst.startedAt + PAGE_FEEDBACK_DURATION ? burst : null;
+    }
+    function clearPageFeedbackBurst(key) {
+      const burst = pageFeedbackBursts.get(key);
+      if (burst) clearTimeout(burst.timer);
+      pageFeedbackBursts.delete(key);
+    }
+    function advancePageFeedback(key) {
+      const count = (activePageFeedback(key)?.count || 0) + 1;
+      clearPageFeedbackBurst(key);
+      const burst = { count, startedAt: performance.now(), timer: null };
+      burst.timer = setTimeout(() => {
+        if (pageFeedbackBursts.get(key) === burst) pageFeedbackBursts.delete(key);
+      }, PAGE_FEEDBACK_DURATION);
+      pageFeedbackBursts.set(key, burst);
+      return burst;
+    }
+    function clearPageFeedback(element) {
+      if (!element) return;
+      clearTimeout(pageFeedbackTimers.get(element));
+      pageFeedbackTimers.delete(element);
+      element.classList.remove('page-advanced');
+      element.style.removeProperty('--page-feedback-delay');
+    }
+    function flashPageFeedback(element, burst) {
+      if (!element || !burst) return;
+      const elapsed = Math.max(0, performance.now() - burst.startedAt);
+      if (elapsed >= PAGE_FEEDBACK_DURATION) { clearPageFeedback(element); return; }
+      clearPageFeedback(element);
+      const badge = element.matches('.editor-page-feedback') ? element : element.querySelector('.page-feedback');
+      if (badge) badge.textContent = `+${burst.count}`;
+      element.style.setProperty('--page-feedback-delay', `${-elapsed}ms`);
+      void element.offsetWidth; // Restart auch bei schnell wiederholtem Antippen.
+      element.classList.add('page-advanced');
+      pageFeedbackTimers.set(element, setTimeout(() => clearPageFeedback(element), PAGE_FEEDBACK_DURATION - elapsed));
+    }
+    function resetEditorPageFeedback() {
+      clearPageFeedbackBurst(editorFeedbackKey);
+      clearPageFeedback(refs.page.closest('.number-stepper'));
+      clearPageFeedback($('editorPageFeedback'));
+    }
+    function updateEditorIssueProgress() {
+      const progress = issueProgress({ issue: refs.issue.value, availableIssues: refs.availableIssues.value });
+      $('editorIssueProgress').hidden = !progress;
+      if (!progress) return;
+      const bar = $('editorIssueProgressBar');
+      bar.max = progress.total;
+      bar.value = progress.value;
+      $('editorIssueProgressLabel').textContent = `${Math.round(progress.value / progress.total * 100)} %`;
+    }
     function adjustStepper(id, delta) {
       const limits = numericFields[id];
       if (!limits || (delta !== 1 && delta !== -1)) return;
@@ -578,11 +762,15 @@
       $(id).value = id === 'comicPage' && value.dots ? `${next}...` : String(next);
       $(id).dispatchEvent(new Event('input', { bubbles: true }));
       refreshSteppers();
+      if (id === 'comicPage' && delta === 1) {
+        const feedback = advancePageFeedback(editorFeedbackKey);
+        flashPageFeedback(refs.page.closest('.number-stepper'), feedback);
+        flashPageFeedback($('editorPageFeedback'), feedback);
+      }
     }
     function updatePagePreview() {
       const parsed = parsePage(refs.page.value);
-      const page = parsed ? parsed.page : '54';
-      $('pagePreview').textContent = `Seite ${page}${state.ongoing ? '...' : ''}`;
+      $('pagePreview').textContent = parsed ? `Seite ${parsed.page}${state.ongoing ? '...' : ''}` : '–';
     }
     function updateCoverPreview() {
       const hasCover = !!state.cover;
@@ -593,6 +781,27 @@
       if (hasCover) refs.coverPreview.src = state.cover;
       else refs.coverPreview.removeAttribute('src');
     }
+    function showNotePreview() {
+      const note = cleanText(refs.note.value, 220);
+      const preview = $('notePreview');
+      preview.textContent = note || 'Notiz hinzufügen …';
+      preview.classList.toggle('is-empty', !note);
+      preview.setAttribute('aria-expanded', 'false');
+      refs.note.hidden = true;
+      preview.hidden = false;
+      $('notesSection').classList.remove('editing');
+    }
+    function editNote() {
+      if (!refs.note.hidden) return;
+      const preview = $('notePreview');
+      preview.setAttribute('aria-expanded', 'true');
+      preview.hidden = true;
+      refs.note.hidden = false;
+      $('notesSection').classList.add('editing');
+      refs.note.focus();
+      const end = refs.note.value.length;
+      refs.note.setSelectionRange(end, end);
+    }
     function openEditor(id = null) {
       if (!state.db) return;
       state.imageToken++;
@@ -601,6 +810,7 @@
       state.pageInputHadDots = false;
       refs.form.reset();
       refs.title.value = existing?.title || '';
+      refs.universe.value = cleanUniverse(existing?.universe);
       refs.volume.value = existing?.volume || '';
       refs.part.value = existing?.part || '';
       refs.issue.value = existing?.issue || '';
@@ -608,13 +818,17 @@
       refs.year.value = existing?.year || '';
       refs.page.value = existing ? String(existing.page) : '';
       refs.note.value = existing?.note || '';
+      showNotePreview();
       state.cover = existing?.cover || null;
       setStatus(existing?.ongoing || false);
       updateCoverPreview();
       $('dialogTitle').textContent = existing ? 'Comic bearbeiten' : 'Comic hinzufügen';
       $('deleteEntry').hidden = !existing;
       refreshSteppers();
+      updateEditorIssueProgress();
+      resetEditorPageFeedback();
       refs.dialog.showModal();
+      refs.form.querySelector('.form-layout').scrollTop = 0;
       // Bestehende Comics öffnen, ohne direkt die Smartphone-Tastatur einzublenden.
       if (existing) $('closeDialog').focus({ preventScroll: true });
       else refs.title.focus({ preventScroll: true });
@@ -634,7 +848,7 @@
       const old = state.entries.find(item => item.id === state.editingId);
       const now = Date.now();
       const entry = {
-        id: old?.id || uid(), title, volume: cleanText(refs.volume.value,40), part: cleanText(refs.part.value,40),
+        id: old?.id || uid(), title, universe: canonicalUniverse(refs.universe.value), volume: cleanText(refs.volume.value,40), part: cleanText(refs.part.value,40),
         issue: cleanText(refs.issue.value,50), availableIssues, year, note: cleanText(refs.note.value,220), page: pageResult.page,
         ongoing: pageResult.hasDots || state.ongoing, cover: state.cover,
         order: old?.order ?? (Math.max(-1, ...state.entries.map(item => item.order ?? -1)) + 1),
@@ -655,16 +869,20 @@
     async function modifyEntry(id, changes) {
       const entry = state.entries.find(item => item.id === id);
       if (!entry) return;
-      try { await saveEntry({ ...entry, ...changes, updatedAt: Date.now() }); }
-      catch (error) { handleError(error); }
+      try { await saveEntry({ ...entry, ...changes, updatedAt: Date.now() }); return true; }
+      catch (error) { handleError(error); return false; }
     }
     async function moveEntry(id, targetIndex) {
       const items = [...state.entries].sort(orderByManual);
-      const oldIndex = items.findIndex(item => item.id === id);
-      if (oldIndex < 0 || targetIndex < 0 || targetIndex >= items.length || targetIndex === oldIndex) return;
-      const [entry] = items.splice(oldIndex,1);
-      items.splice(targetIndex,0,entry);
-      const reordered = items.map((item,index) => ({ ...item, order:index }));
+      // Bei aktivem Filter nur die sichtbaren Karten umsortieren; andere
+      // Universen behalten ihre Positionen in der gesamten manuellen Reihenfolge.
+      const visible = items.filter(matchesUniverse);
+      const oldIndex = visible.findIndex(item => item.id === id);
+      if (oldIndex < 0 || targetIndex < 0 || targetIndex >= visible.length || targetIndex === oldIndex) return;
+      const [entry] = visible.splice(oldIndex,1);
+      visible.splice(targetIndex,0,entry);
+      let visibleIndex = 0;
+      const reordered = items.map((item,index) => ({ ...(matchesUniverse(item) ? visible[visibleIndex++] : item), order:index }));
       try {
         await writeStore(ENTRIES_STORE, store => { for (const item of reordered) store.put(item); });
         state.entries = reordered;
@@ -751,7 +969,7 @@
       const updatedAt = Number.isFinite(raw.updatedAt) ? raw.updatedAt : createdAt;
       return {
         id: typeof raw.id === 'string' && raw.id.length <= 120 && raw.id ? raw.id : uid(),
-        title, volume: cleanText(raw.volume,40), part: cleanText(raw.part,40), issue: cleanText(raw.issue,50),
+        title, universe: cleanUniverse(raw.universe), volume: cleanText(raw.volume,40), part: cleanText(raw.part,40), issue: cleanText(raw.issue,50),
         availableIssues: parseIssueNumber(raw.availableIssues, 1), year: cleanText(raw.year,4), note: cleanText(raw.note,220), page, ongoing: raw.ongoing === true, cover,
         order: index, createdAt, updatedAt
       };
@@ -800,6 +1018,12 @@
         render();
         try { await savePreference('view', state.view); } catch (error) { handleError(error); }
       });
+      refs.universeFilter.addEventListener('change', event => {
+        state.universe = event.target.value;
+        persistUniverseFilter();
+        $('actionsMenu').open = false;
+        render();
+      });
       refs.sort.addEventListener('change', async event => {
         state.sort = event.target.value;
         $('actionsMenu').open = false;
@@ -808,19 +1032,32 @@
       });
       $('closeDialog').addEventListener('click', closeEditor);
       $('cancelDialog').addEventListener('click', closeEditor);
-      refs.dialog.addEventListener('cancel', () => { state.imageToken++; });
+      refs.dialog.addEventListener('cancel', () => { state.imageToken++; resetEditorPageFeedback(); });
       refs.dialog.addEventListener('click', event => { if (event.target === refs.dialog) closeEditor(); });
       refs.form.addEventListener('submit', handleSave);
+      $('notesSection').addEventListener('click', event => {
+        if (event.target !== refs.note) editNote();
+      });
+      refs.note.addEventListener('blur', showNotePreview);
       refs.form.addEventListener('click', event => {
         const button = event.target.closest('.step-button[data-field][data-step]');
         if (button && refs.form.contains(button) && !button.disabled) adjustStepper(button.dataset.field, Number(button.dataset.step));
       });
       refs.form.addEventListener('input', event => {
         if (event.target.closest('.number-stepper')) refreshSteppers();
+        if (event.target === refs.issue || event.target === refs.availableIssues) updateEditorIssueProgress();
       });
       $('deleteEntry').addEventListener('click', deleteCurrentEntry);
-      $('statusOpen').addEventListener('click', () => setStatus(true));
-      $('statusFinished').addEventListener('click', () => { setStatus(false); const parsed = parsePage(refs.page.value); if (parsed?.hasDots) refs.page.value = String(parsed.page); state.pageInputHadDots = false; });
+      $('storySwitch').addEventListener('click', () => {
+        const ongoing = !state.ongoing;
+        if (!ongoing) {
+          const parsed = parsePage(refs.page.value);
+          if (parsed?.hasDots) refs.page.value = String(parsed.page);
+          state.pageInputHadDots = false;
+        }
+        setStatus(ongoing);
+        refreshSteppers();
+      });
       refs.page.addEventListener('input', () => {
         const hasDots = /\.{3}\s*$|…\s*$/.test(refs.page.value);
         if (hasDots) setStatus(true);
@@ -850,8 +1087,26 @@
         if (!item) return;
         const action = button.dataset.action;
         if (action === 'edit') openEditor(item.id);
-        else if (action === 'increment') { if (!item.ongoing) return; if (item.page >= 9999999) return showToast('Maximale Seitenzahl erreicht.', true); await modifyEntry(item.id, { page: item.page + 1 }); }
-        else if (action === 'toggle') await modifyEntry(item.id, { ongoing: !item.ongoing });
+        else if (action === 'increment' || action === 'toggle') {
+          const id = item.id;
+          const restoreFocus = document.activeElement === button;
+          cardWriteQueue = cardWriteQueue.then(async () => {
+            const current = state.entries.find(entry => entry.id === id);
+            if (!current) return;
+            if (action === 'increment') {
+              if (!current.ongoing) return;
+              if (current.page >= 9999999) return showToast('Maximale Seitenzahl erreicht.', true);
+              if (!await modifyEntry(id, { page: current.page + 1 })) return;
+            } else if (!await modifyEntry(id, { ongoing: !current.ongoing })) return;
+            // render() erzeugt die Karten neu: die Rueckmeldung auf der neuen Karte starten.
+            const updatedCard = [...refs.cards.querySelectorAll('.comic-card')].find(node => node.dataset.id === id);
+            if (action === 'increment') flashPageFeedback(updatedCard?.querySelector('.page-box'), advancePageFeedback(id));
+            if (restoreFocus && document.activeElement === document.body && !refs.dialog.open) {
+              updatedCard?.querySelector(`button[data-action="${action}"]`)?.focus({ preventScroll: true });
+            }
+          }).catch(handleError);
+          await cardWriteQueue;
+        }
       });
       // Manueller Sortiergriff: Pfeiltasten für Tastatur, Pointer-Drag für Touchgeräte.
       refs.cards.addEventListener('keydown', async event => {
@@ -862,7 +1117,7 @@
         if (!card) return;
         const index = sortedEntries().findIndex(item => item.id === card.dataset.id);
         const delta = (event.key === 'ArrowLeft' || event.key === 'ArrowUp') ? -1 : 1;
-        if (index + delta < 0 || index + delta >= state.entries.length) return;
+        if (index + delta < 0 || index + delta >= sortedEntries().length) return;
         await moveEntry(card.dataset.id, index + delta);
         [...refs.cards.querySelectorAll('.comic-card')].find(node => node.dataset.id === card.dataset.id)?.querySelector('.drag-handle')?.focus();
       });
@@ -1008,6 +1263,8 @@
         const viewPref = await readStore(PREFS_STORE, 'view');
         if (['standard', 'mini', 'micro'].includes(viewPref?.value)) state.view = viewPref.value;
         refs.view.value = state.view;
+        try { state.universe = universeKey(localStorage.getItem(UNIVERSE_FILTER_KEY)); }
+        catch (error) { console.warn('Universum-Filter konnte nicht geladen werden:', error); }
         render();
       } catch(error) { storageFailure(error); render(); }
     }

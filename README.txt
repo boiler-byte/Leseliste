@@ -2,7 +2,7 @@ LESELISTE – INSTALLIERBARE PWA
 ==============================
 
 Inhalt:
-  index.html                Die Leseliste-App (Version 12, als PWA)
+  index.html                Die Leseliste-App (Version 16, als PWA)
   manifest.webmanifest      Installationsinformationen
   sw.js                     Offline-Funktion
   boiler-room.json          Boiler-Room-Metadaten (Standard v2)
@@ -105,3 +105,48 @@ NEU IN VERSION 12
 - Der Wert wird in IndexedDB und JSON-Sicherungen gespeichert. Alte Daten
   und Sicherungen bleiben kompatibel; das Datenbankschema bleibt unverändert.
 - Offline-Cache für Version 12 aktualisiert.
+
+NEU IN VERSION 13
+- Optionales Feld „Universum“ im Hinzufügen-/Bearbeiten-Dialog.
+- Freie Eingabe mit Vorschlägen aus bereits gespeicherten Universen;
+  Groß-/Kleinschreibung wird beim Filtern und bei der Zuordnung ignoriert.
+- Menü → Universum: „Alle“ (Standard) oder ein vorhandenes Universum.
+  Die Auswahl wird in localStorage gespeichert. Entfällt das gewählte
+  Universum, wird auf „Alle“ zurückgestellt.
+- Das Universum bleibt auf den Karten unsichtbar und wird in IndexedDB
+  sowie JSON-Sicherungen gespeichert. Alte Daten bleiben kompatibel.
+- Manuelles Sortieren im Filter verändert nur die sichtbaren Kartenplätze.
+- Offline-Cache für Version 13 aktualisiert.
+
+NEU IN VERSION 14
+- Bearbeiten-/Hinzufügen-Dialog mit drei Abschnitten: Comic-Details,
+  Lesefortschritt und Notizen. Kopf- und Fußzeile bleiben sichtbar.
+- Live-Vorschau des Reihenfortschritts bei gültigen Ausgabenzahlen.
+- Orangefarbene Hervorhebung und +1-Hinweis beim Hochzählen der Seite
+  in allen Kartenansichten und beim Plus-Button im Dialog.
+- Schnell aufeinanderfolgende Kartenaktionen werden nacheinander gespeichert.
+- Reduzierte Bewegung wird berücksichtigt.
+- Offline-Cache für Version 14 aktualisiert.
+
+NEU IN VERSION 15
+- Pflichtfelder mit Sternchen und orangefarbenem Label; keine Optional-Hinweise.
+- Aktuelle Seite und verfügbare Ausgaben nebeneinander, ohne Hilfetexte.
+- Kompakter Story-Switch mit offen/beendet und bestehender Seitenvorschau.
+- Offline-Cache für Version 15 aktualisiert.
+
+NEU IN VERSION 16
+- Notiz-Label im Dialog entfernt; die Abschnittsüberschrift bleibt erhalten.
+- Das Seiten-Feedback zählt bei wiederholtem Erhöhen hoch (+1, +2, +3 …).
+  Jeder weitere Klick startet die 900 ms Anzeigedauer erneut; nach dem
+  Ausblenden beginnt die nächste Serie wieder mit +1.
+- Separate Zählung pro Comic und im Dialog, auch beim Neurendern der Karten.
+- Offline-Cache für Version 16 aktualisiert.
+
+NEU IN VERSION 17
+- Der sichtbare App-Titel und der Browser-Titel entsprechen dem aktiven
+  Universum. Bei „Alle“ wird wieder „Leseliste“ angezeigt.
+- Im Dialog werden Notizen zunächst als Text angezeigt. Durch Antippen
+  des Abschnitts oder per Tastatur wird das Textfeld aktiviert. Beim
+  Verlassen des Felds erscheint wieder die Textvorschau; gespeichert wird
+  weiterhin erst mit „Speichern“. Leere Notizen zeigen eine kurze Einladung.
+- Offline-Cache für Version 17 aktualisiert.
