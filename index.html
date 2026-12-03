@@ -110,6 +110,11 @@
     .meta-tag { color: #a7b1c0; background: #232b39; border: 1px solid #303a4b; border-radius: 6px; padding: 3px 8px; font-size: 11px; font-weight: 640; }
     .card-note { margin: 10px 0 0; border-left: 2px solid var(--accent); padding: 0 0 0 9px; color: #d4deec; font-size: 12px; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; }
     .page-box { background: #1e2634; border: 1px solid #2c3645; border-radius: 10px; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; }
+    .issue-progress { margin-top: auto; padding-top: 10px; }
+    .issue-progress progress { display: block; width: 100%; height: 6px; border: 0; border-radius: 999px; overflow: hidden; appearance: none; -webkit-appearance: none; background: #394354; color: var(--accent); accent-color: var(--accent); }
+    .issue-progress progress::-webkit-progress-bar { background: #394354; border-radius: 999px; }
+    .issue-progress progress::-webkit-progress-value { background: var(--accent); border-radius: 999px; }
+    .issue-progress progress::-moz-progress-bar { background: var(--accent); border-radius: 999px; }
     .page-increment small { display: block; color: #97a2b1; font-size: 11px; margin-bottom: 1px; }
     .page-increment { display: block; min-width: 0; flex: 1; padding: 0 4px; border: 0; border-radius: 5px; background: transparent; color: inherit; text-align: left; cursor: pointer; }
     .page-increment:not(:disabled):hover .page-number { color: var(--accent); }
@@ -204,6 +209,8 @@
     :is(.mini-view, .micro-view) .meta-tag { font-size: 9px; line-height: 1.4; padding: 1px 4px; background: #121720bd; border-color: #ffffff36; color: #f0f1f3; border-radius: 4px; }
     :is(.mini-view, .micro-view) .card-note { margin-top: 5px; padding: 4px 6px; border: 1px solid #ffffff33; border-left: 2px solid var(--accent); border-radius: 5px; background: #111722d9; color: #f1f3f6; font-size: 10px; line-height: 1.3; white-space: pre-wrap; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
     :is(.mini-view, .micro-view) .page-box { margin-top: 6px; padding: 5px 6px; gap: 3px; border-radius: 6px; background: #141a25be; border-color: #ffffff24; }
+    :is(.mini-view, .micro-view) .issue-progress { padding-top: 6px; }
+    :is(.mini-view, .micro-view) .issue-progress progress { height: 5px; }
     :is(.mini-view, .micro-view) .page-increment small { display: none; }
     :is(.mini-view, .micro-view) .page-number { font-size: 17px; letter-spacing: -.04em; }
     :is(.mini-view, .micro-view) .status-toggle { font-size: 9px; padding: 5px 4px; max-width: 79px; border-radius: 5px; white-space: nowrap; }
@@ -223,6 +230,8 @@
     .micro-view .meta-tag { font-size: 8px; line-height: 1.35; padding: 1px 3px; border-radius: 3px; }
     .micro-view .card-note { margin-top: 3px; padding: 3px 4px; font-size: 8px; line-height: 1.25; border-radius: 4px; -webkit-line-clamp: 1; line-clamp: 1; white-space: nowrap; text-overflow: ellipsis; }
     .micro-view .page-box { margin-top: 4px; padding: 3px 3px; gap: 2px; border-radius: 5px; }
+    .micro-view .issue-progress { padding-top: 4px; }
+    .micro-view .issue-progress progress { height: 4px; }
     .micro-view .page-increment { padding: 0 2px; }
     .micro-view .page-number { font-size: 15px; letter-spacing: -.045em; white-space: nowrap; }
     .micro-view .status-toggle { font-size: 8px; padding: 5px 3px; max-width: 46px; border-radius: 4px; line-height: 1.15; }
@@ -301,6 +310,7 @@
           <div><label class="form-label" for="comicTitle">Comic / Reihe *</label><input id="comicTitle" class="field-control" type="text" maxlength="120" required placeholder="z. B. Fantastic Four" autocomplete="off"></div>
           <div class="form-row"><div><label class="form-label" for="comicVolume">Volume <span class="optional">(optional)</span></label><div class="number-stepper"><button type="button" class="step-button" data-field="comicVolume" data-step="-1" aria-label="Volume um 1 verringern" title="Volume −1"><svg aria-hidden="true"><use href="#i-minus"/></svg></button><input id="comicVolume" class="field-control" type="text" maxlength="40" placeholder="z. B. 9"><button type="button" class="step-button" data-field="comicVolume" data-step="1" aria-label="Volume um 1 erhöhen" title="Volume +1"><svg aria-hidden="true"><use href="#i-plus"/></svg></button></div></div><div><label class="form-label" for="comicPart">Part <span class="optional">(optional)</span></label><div class="number-stepper"><button type="button" class="step-button" data-field="comicPart" data-step="-1" aria-label="Part um 1 verringern" title="Part −1"><svg aria-hidden="true"><use href="#i-minus"/></svg></button><input id="comicPart" class="field-control" type="text" maxlength="40" placeholder="z. B. 2"><button type="button" class="step-button" data-field="comicPart" data-step="1" aria-label="Part um 1 erhöhen" title="Part +1"><svg aria-hidden="true"><use href="#i-plus"/></svg></button></div></div></div>
           <div class="form-row"><div><label class="form-label" for="comicIssue">Ausgabe <span class="optional">(optional)</span></label><div class="number-stepper"><button type="button" class="step-button" data-field="comicIssue" data-step="-1" aria-label="Ausgabe um 1 verringern" title="Ausgabe −1"><svg aria-hidden="true"><use href="#i-minus"/></svg></button><input id="comicIssue" class="field-control" type="text" maxlength="50" placeholder="z. B. 89"><button type="button" class="step-button" data-field="comicIssue" data-step="1" aria-label="Ausgabe um 1 erhöhen" title="Ausgabe +1"><svg aria-hidden="true"><use href="#i-plus"/></svg></button></div></div><div><label class="form-label" for="comicYear">Jahr <span class="optional">(optional)</span></label><div class="number-stepper"><button type="button" class="step-button" data-field="comicYear" data-step="-1" aria-label="Jahr um 1 verringern" title="Jahr −1"><svg aria-hidden="true"><use href="#i-minus"/></svg></button><input id="comicYear" class="field-control" type="number" min="1800" max="2200" step="1" inputmode="numeric" placeholder="z. B. 1970"><button type="button" class="step-button" data-field="comicYear" data-step="1" aria-label="Jahr um 1 erhöhen" title="Jahr +1"><svg aria-hidden="true"><use href="#i-plus"/></svg></button></div></div></div>
+          <div><label class="form-label" for="comicAvailableIssues">Verfügbare Ausgaben <span class="optional">(optional)</span></label><div class="number-stepper"><button type="button" class="step-button" data-field="comicAvailableIssues" data-step="-1" aria-label="Verfügbare Ausgaben um 1 verringern" title="Verfügbare Ausgaben −1"><svg aria-hidden="true"><use href="#i-minus"/></svg></button><input id="comicAvailableIssues" class="field-control" type="text" inputmode="numeric" maxlength="7" placeholder="z. B. 120" autocomplete="off" aria-describedby="availableIssuesHelp"><button type="button" class="step-button" data-field="comicAvailableIssues" data-step="1" aria-label="Verfügbare Ausgaben um 1 erhöhen" title="Verfügbare Ausgaben +1"><svg aria-hidden="true"><use href="#i-plus"/></svg></button></div><div class="field-help" id="availableIssuesHelp">Gesamtzahl der verfügbaren Ausgaben für den Fortschrittsbalken.</div></div>
           <div class="form-divider"></div>
           <div><label class="form-label" for="comicPage">Aktuelle Seite *</label><div class="number-stepper"><button type="button" class="step-button" data-field="comicPage" data-step="-1" aria-label="Aktuelle Seite um 1 verringern" title="Aktuelle Seite −1"><svg aria-hidden="true"><use href="#i-minus"/></svg></button><input id="comicPage" class="field-control" inputmode="numeric" type="text" required placeholder="z. B. 54 oder 54..." autocomplete="off"><button type="button" class="step-button" data-field="comicPage" data-step="1" aria-label="Aktuelle Seite um 1 erhöhen" title="Aktuelle Seite +1"><svg aria-hidden="true"><use href="#i-plus"/></svg></button></div><div class="field-help">„54...“ kennzeichnet eine noch laufende Story.</div></div>
           <div><div class="story-label">Story-Status</div><div class="story-choice" role="group" aria-label="Story-Status"><button id="statusOpen" type="button" aria-pressed="false">54... · Story offen</button><button id="statusFinished" type="button" aria-pressed="true">54 · Beendet</button></div><div class="page-preview">Anzeige in der Liste: <strong id="pagePreview">Seite 54</strong></div></div>
@@ -325,7 +335,7 @@
     const $ = (id) => document.getElementById(id);
     const refs = {
       cards: $('cards'), sort: $('sortSelect'), view: $('viewSelect'), dialog: $('editorDialog'), form: $('entryForm'),
-      title: $('comicTitle'), volume: $('comicVolume'), part: $('comicPart'), issue: $('comicIssue'), year: $('comicYear'),
+      title: $('comicTitle'), volume: $('comicVolume'), part: $('comicPart'), issue: $('comicIssue'), year: $('comicYear'), availableIssues: $('comicAvailableIssues'),
       page: $('comicPage'), note: $('comicNote'), coverFile: $('coverFile'), coverDrop: $('coverDrop'), coverPreview: $('coverPreview'),
       coverEmpty: $('coverEmpty'), removeCover: $('removeCover'), save: $('saveEntry'), toast: $('toast')
     };
@@ -400,6 +410,19 @@
       await writeStore(PREFS_STORE, store => store.put({ key, value }));
     }
     function cleanText(value, max = 120) { return String(value ?? '').trim().slice(0, max); }
+    // Nur eindeutige ganze Ausgabennummern für die Berechnung verwenden.
+    function parseIssueNumber(value, min = 0) {
+      if (typeof value !== 'string' && typeof value !== 'number') return null;
+      const text = String(value).trim();
+      if (!/^\d+$/.test(text)) return null;
+      const number = Number(text);
+      return Number.isSafeInteger(number) && number >= min && number <= 9999999 ? number : null;
+    }
+    function issueProgress(item) {
+      const total = parseIssueNumber(item.availableIssues, 1);
+      const current = parseIssueNumber(item.issue);
+      return total === null || current === null ? null : { total, value: Math.min(current, total) };
+    }
     function orderByManual(a, b) { return (a.order ?? 0) - (b.order ?? 0) || a.createdAt - b.createdAt; }
     function sortedEntries() {
       const list = [...state.entries];
@@ -423,7 +446,16 @@
         </div>
         <div class="card-body"><div class="card-meta"></div><p class="card-note" hidden></p>
           <div class="page-box"><button class="page-increment" type="button" data-action="increment" title="Seitenzahl um 1 erhöhen"><small>Aktuelle Seite</small><span class="page-number"></span></button><button class="status-toggle" type="button" data-action="toggle" title="Story-Status ändern"></button></div>
+          <div class="issue-progress" hidden><progress aria-label="Fortschritt der Comic-Reihe"></progress></div>
         </div>`;
+      const progress = issueProgress(item);
+      if (progress) {
+        const wrapper = card.querySelector('.issue-progress');
+        const bar = wrapper.querySelector('progress');
+        bar.max = progress.total;
+        bar.value = progress.value;
+        wrapper.hidden = false;
+      }
       if (item.cover && item.cover.startsWith('data:image/webp;base64,')) {
         const image = card.querySelector('.cover-image');
         image.src = item.cover;
@@ -510,6 +542,7 @@
       comicVolume: { min: 0, max: 9999999, first: 1 },
       comicPart:   { min: 0, max: 9999999, first: 1 },
       comicIssue:  { min: 0, max: 9999999, first: 1 },
+      comicAvailableIssues: { min: 1, max: 9999999, first: 1 },
       comicYear:   { min: 1800, max: 2200, first: () => Math.min(2200, Math.max(1800, new Date().getFullYear())) },
       comicPage:   { min: 0, max: 9999999, first: 1 }
     };
@@ -571,6 +604,7 @@
       refs.volume.value = existing?.volume || '';
       refs.part.value = existing?.part || '';
       refs.issue.value = existing?.issue || '';
+      refs.availableIssues.value = parseIssueNumber(existing?.availableIssues, 1) ?? '';
       refs.year.value = existing?.year || '';
       refs.page.value = existing ? String(existing.page) : '';
       refs.note.value = existing?.note || '';
@@ -591,14 +625,17 @@
       const title = cleanText(refs.title.value, 120);
       const pageResult = parsePage(refs.page.value);
       const year = cleanText(refs.year.value, 4);
+      const availableIssuesText = refs.availableIssues.value.trim();
+      const availableIssues = parseIssueNumber(availableIssuesText, 1);
       if (!title) return showToast('Bitte gib einen Comic-Titel ein.', true), refs.title.focus();
       if (!pageResult) return showToast('Bitte gib eine gültige Seite ein, z. B. 54 oder 54...', true), refs.page.focus();
       if (year && (!/^\d{4}$/.test(year) || Number(year) < 1800 || Number(year) > 2200)) return showToast('Bitte gib ein vierstelliges Jahr zwischen 1800 und 2200 ein.', true), refs.year.focus();
+      if (availableIssuesText && availableIssues === null) return showToast('Bitte gib eine positive ganze Zahl für verfügbare Ausgaben ein (max. 9999999).', true), refs.availableIssues.focus();
       const old = state.entries.find(item => item.id === state.editingId);
       const now = Date.now();
       const entry = {
         id: old?.id || uid(), title, volume: cleanText(refs.volume.value,40), part: cleanText(refs.part.value,40),
-        issue: cleanText(refs.issue.value,50), year, note: cleanText(refs.note.value,220), page: pageResult.page,
+        issue: cleanText(refs.issue.value,50), availableIssues, year, note: cleanText(refs.note.value,220), page: pageResult.page,
         ongoing: pageResult.hasDots || state.ongoing, cover: state.cover,
         order: old?.order ?? (Math.max(-1, ...state.entries.map(item => item.order ?? -1)) + 1),
         createdAt: old?.createdAt || now, updatedAt: now
@@ -715,7 +752,7 @@
       return {
         id: typeof raw.id === 'string' && raw.id.length <= 120 && raw.id ? raw.id : uid(),
         title, volume: cleanText(raw.volume,40), part: cleanText(raw.part,40), issue: cleanText(raw.issue,50),
-        year: cleanText(raw.year,4), note: cleanText(raw.note,220), page, ongoing: raw.ongoing === true, cover,
+        availableIssues: parseIssueNumber(raw.availableIssues, 1), year: cleanText(raw.year,4), note: cleanText(raw.note,220), page, ongoing: raw.ongoing === true, cover,
         order: index, createdAt, updatedAt
       };
     }

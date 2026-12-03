@@ -2,7 +2,7 @@ LESELISTE – INSTALLIERBARE PWA
 ==============================
 
 Inhalt:
-  index.html                Die Leseliste-App (Version 11, als PWA)
+  index.html                Die Leseliste-App (Version 12, als PWA)
   manifest.webmanifest      Installationsinformationen
   sw.js                     Offline-Funktion
   boiler-room.json          Boiler-Room-Metadaten (Standard v2)
@@ -94,3 +94,14 @@ NEU IN VERSION 11
 - Cover und Cover-Platzhalter öffnen den Bearbeiten-Dialog in allen Ansichten.
 - Manuelle Seiteneingabe im Bearbeiten-Dialog bleibt unverändert.
 - Offline-Cache für Version 11 aktualisiert.
+
+NEU IN VERSION 12
+- Optionales Feld „Verfügbare Ausgaben“ im Hinzufügen-/Bearbeiten-Dialog
+  mit Plus-/Minus-Schaltflächen.
+- Unbeschrifteter Fortschrittsbalken am unteren Kartenrand in Standard-,
+  Mini- und Micro-Ansicht: aktuelle numerische Ausgabe / verfügbare Ausgaben.
+- Der Balken erscheint nur, wenn beide Werte numerisch vorliegen und die
+  Gesamtzahl positiv ist. Bei Überschreitung bleibt der Balken bei 100 %.
+- Der Wert wird in IndexedDB und JSON-Sicherungen gespeichert. Alte Daten
+  und Sicherungen bleiben kompatibel; das Datenbankschema bleibt unverändert.
+- Offline-Cache für Version 12 aktualisiert.
